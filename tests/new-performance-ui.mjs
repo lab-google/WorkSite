@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
-const target=process.env.NEW_PERFORMANCE_URL || 'https://hub-google.github.io/WorkSite/new-performance/';
+const target=process.env.NEW_PERFORMANCE_URL || 'https://lab-google.github.io/WorkSite/new-performance/';
 await mkdir('ui-evidence',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1});
