@@ -371,7 +371,30 @@ if(location.pathname==='/WorkSite/'||location.pathname==='/WorkSite/index.html')
     }
   } catch(e) {                     }
 })();
-</script></head><body>
+</script>
+<style>
+.access-gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#13273f,#23506d)}
+.access-card{width:min(100%,360px);padding:28px;background:white;border:1px solid #dfe8f0;border-radius:16px;box-shadow:0 14px 38px #0a1d3345}
+.access-card h1{margin:0 0 22px;font-size:24px}
+.access-card label{display:block;margin-bottom:8px;font-weight:700}
+.access-card input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #a5b9c9;border-radius:8px}
+.access-card input[aria-invalid=true]{border-color:#b52238}
+.access-card .primary{width:100%;min-height:44px;margin-top:16px}
+.access-error{margin:8px 0 0;color:#b52238;font-size:14px}
+.access-error:empty{display:none}
+</style>
+</head><body>
+<main id="accessGate" class="access-gate">
+ <form id="accessForm" class="access-card">
+  <h1>職域經營平台</h1>
+  <label for="accessKey">輸入金鑰</label>
+  <input id="accessKey" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="accessError" required>
+  <p id="accessError" class="access-error" role="alert"></p>
+  <button class="primary" type="submit">確認</button>
+  <noscript><p>請啟用 JavaScript 後再輸入金鑰。</p></noscript>
+ </form>
+</main>
+<template id="worksiteApp">
 <div class="closecover" id="cover"></div><aside class="sidebar" id="sidebar"><div class="brand"><span>W</span>職域經營平台</div><div class="navhint">功能選單</div><a class="nav" href="/WorkSite/news/" data-view="最新消息">◉　最新消息</a><a class="nav" href="/WorkSite/resources/" data-view="經營資源">▤　經營資源</a><a class="nav" href="/WorkSite/stories/" data-view="達人經驗談">✦　達人經驗談</a><a class="nav active" href="/WorkSite/performance/" data-view="績效管理">▥　績效管理</a><a class="nav" href="/WorkSite/new-performance/" data-view="新績效管理">▣　新績效管理</a><a class="nav" href="/WorkSite/worksite-report/" data-view="職域新增、調整、刪除回報">✎　職域新增、調整、刪除回報</a><div class="navhint"></div></aside>
 <div class="main"><header class="top"><button class="hamb" id="hamb" aria-label="展開或收合功能選單" aria-expanded="false">☰</button><b>職域經營平台</b><span class="version-stamp" id="versionStamp">資料更新時間：2026-10-20 14:30:39</span></header><main class="content"><div class="eyebrow"></div><div class="pagehead"><div><h1 id="pagetitle">績效管理</h1><p class="sub" id="subtitle">組織績效總覽 · 逐層查看各職域經營成果</p></div><span class="demo">● 資料為模擬資料</span></div><section id="performance"><div class="panel filter"><div class="field"><label for="start">開始月份</label><input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="YYYYMM" autocomplete="off" id="start"></div><div class="field"><label for="end">結束月份</label><input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="YYYYMM" autocomplete="off" id="end"></div><button class="primary" id="apply">套用篩選</button><span class="period" id="period"></span><span class="period" id="realDataStatus">載入 2025／2026 真實職域資料中…</span></div><section class="panel dashboard-panel" id="summaryDashboard" hidden><div class="dashboard-heading"><div><strong id="dashboardTitle">通路總計儀表板</strong></div><div class="chart-selector"><label for="chartMetricFilter">圖表篩選</label><select id="chartMetricFilter" aria-label="選擇業績組成圖表"><option value="FYC">FYC</option><option value="FYN">FYN</option><option value="保費">保費</option></select></div><div class="metricbox dashboard-metricbox"><button type="button" class="outline" id="dashboardMetricBtn" aria-expanded="false">☷　顯示／隱藏指標 ▾</button><div class="metricmenu" id="dashboardMetricMenu" hidden><h3>選擇顯示指標</h3><div id="dashboardMetricChecks"></div></div></div></div><div class="dashboard-grid" id="dashboardGrid"></div><div class="yoy-wrap" id="yoyWrap"><div class="yoy-header"><h2>職域業績同期比較</h2><p id="yoyPeriod"></p></div><div class="yoy-grid" id="yoyGrid"></div></div></section><section class="panel"><div class="headrow"><div><strong id="leveltitle">通路總計</strong><nav class="breadcrumbs" id="crumb" aria-label="組織層級路徑"></nav></div><div class="head-actions"><button type="button" class="outline" id="policyDetailBtn" hidden>保單明細</button><div class="org-filter" id="orgFilterRoot"><button type="button" class="header-filter-trigger" id="orgFilterBtn" aria-label="篩選組織" title="篩選組織" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16L14 12v6l-4 2v-8L4 5Z"/></svg></button><div id="orgFilterMenu" class="org-filter-panel" hidden><h3 id="orgFilterTitle">選擇組織</h3><p>可複選，圖表與統計表同步篩選。</p><div class="org-filter-tools"><button type="button" id="orgFilterAll">全選</button><button type="button" id="orgFilterNone">取消全選</button></div><div id="orgFilterList" class="org-filter-list"></div></div></div><div class="org-filter" id="domainFilterRoot"><button type="button" class="header-filter-trigger" id="domainFilterBtn" aria-label="篩選職域" aria-expanded="false" title="篩選職域"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16L14 12v6l-4 2v-8L4 5Z"/></svg></button><div id="domainFilterMenu" class="org-filter-panel" hidden><h3>選擇職域</h3><p>可複選，圖表與表格同步更新。</p><div class="org-filter-tools"><button type="button" id="domainFilterAll">全選</button><button type="button" id="domainFilterNone">取消全選</button></div><div class="org-filter-list" id="domainFilterList"></div></div></div><div class="metricbox"><button class="outline" id="metricBtn" aria-expanded="false">☷　顯示／隱藏指標 ▾</button><div class="metricmenu" id="metricMenu" hidden><h3>選擇顯示指標</h3><div id="metricChecks"></div></div></div></div></div><div class="tablewrap" role="region" aria-label="績效資料表格，可橫向捲動" tabindex="0"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section></section><dialog id="metricDetailDialog" class="kpi-dialog" aria-labelledby="detailTitle"><div class="detail-body"><div class="detail-top"><div><h2 id="detailTitle">分類統計</h2><p class="detail-subtitle" id="detailScope"></p></div><button type="button" id="detailClose" class="detail-close" aria-label="關閉視窗">×</button></div><div class="detail-controls"><label for="detailDimension">統計欄位</label><select id="detailDimension"><option value="kind">商品別</option><option value="payment">繳別</option><option value="term">年期</option><option value="name">商品名稱</option></select><strong class="detail-total" id="detailTotal"></strong></div><table class="detail-table"><thead><tr><th id="detailCategory">商品別</th><th style="text-align:right">業績加總</th><th style="text-align:right">占比</th><th style="width:25%">占比圖</th></tr></thead><tbody id="detailRows"></tbody></table><p id="detailEmpty" class="org-filter-empty" hidden>此範圍無符合的資料。</p><p class="detail-foot">此資料依 Excel 來源列的商品別／繳別／年期／商品名稱分類加總，包含可能的負向沖銷，總計與統計表一致。</p></div></dialog><dialog id="policyDetailDialog" class="kpi-dialog policy-dialog" aria-labelledby="policyTitle"><div class="detail-body"><div class="detail-top"><div><h2 id="policyTitle">保單明細</h2><p class="detail-subtitle" id="policyScope"></p></div><button type="button" id="policyClose" class="detail-close" aria-label="關閉保單明細">×</button></div><div class="policy-controls"><label for="policyAgent">業務員</label><select id="policyAgent" aria-label="選擇業務員"></select><strong id="policyCount" class="policy-count"></strong></div><div class="policy-table-wrap"><table class="policy-table"><thead><tr><th>職域</th><th>工作月</th><th>保單號碼（已遮罩）</th></tr></thead><tbody id="policyRows"></tbody></table><p id="policyEmpty" class="org-filter-empty" hidden>此業務員在選定期間沒有納入職域FYN的保單。</p></div><p id="policyConsistency" class="policy-reconcile"></p><p class="detail-foot">此處以 2025／2026 Excel 原始列且 AQ=1 統計，工作月取 C 欄，保單號碼以 *** 加上 J 欄最後四碼顯示；一張保單可能有多筆業績。</p></div></dialog>
 <section id="newPerformance" hidden aria-label="新績效管理">
@@ -1389,4 +1412,66 @@ function initReportForm(){
 }
 initReportForm();
 showView(routedView());
-</script><script src="new-performance/dashboard.js?v=20261127-parking-detail-sort"></script></body></html>
+</script><script src="new-performance/dashboard.js?v=20261127-parking-detail-sort"></script>
+</template>
+<script>
+(function(){
+ const sessionKey = 'worksite:unlocked:v1';
+ const gate = document.getElementById('accessGate');
+ const form = document.getElementById('accessForm');
+ const input = document.getElementById('accessKey');
+ const error = document.getElementById('accessError');
+
+ function openWorksite(){
+  const template = document.getElementById('worksiteApp');
+  const content = template.content;
+  const scripts = content.querySelectorAll('script');
+  for(const script of scripts)script.remove();
+  gate.replaceWith(content);
+  template.remove();
+
+  for(const original of scripts){
+   const script = document.createElement('script');
+   if(original.hasAttribute('src')){
+    script.src = original.getAttribute('src');
+   }else{
+    script.textContent = original.textContent;
+   }
+   document.body.append(script);
+  }
+ }
+
+ let remembered = false;
+ try{
+  remembered = sessionStorage.getItem(sessionKey)==='yes';
+ }catch{
+  // This page can still be unlocked when browser storage is unavailable.
+ }
+ if(remembered){
+  openWorksite();
+  return;
+ }
+
+ input.focus();
+ input.addEventListener('input',()=>{
+  input.removeAttribute('aria-invalid');
+  error.textContent = '';
+ });
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(input.value.trim()!=='9'){
+   input.setAttribute('aria-invalid','true');
+   error.textContent = '金鑰錯誤，請再試一次。';
+   input.select();
+   return;
+  }
+  try{
+   sessionStorage.setItem(sessionKey,'yes');
+  }catch{
+   // Keep this page usable even if the session cannot be remembered.
+  }
+  openWorksite();
+ });
+})();
+</script>
+</body></html>

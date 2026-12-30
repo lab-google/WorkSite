@@ -24,6 +24,15 @@ async function valuesIn(col){
 try{
   const response=await page.goto(target,{waitUntil:'domcontentloaded',timeout:75000});
   assert.ok(response?.ok(),'頁面 HTTP 狀態 '+response?.status());
+  const accessKey=page.getByLabel('輸入金鑰');
+  await accessKey.waitFor();
+  assert.equal(await page.locator('#sidebar').count(),0,'驗證前不應載入功能選單');
+  await accessKey.fill('0');
+  await accessKey.press('Enter');
+  assert.match(await page.locator('#accessError').textContent(),/金鑰錯誤/);
+  assert.equal(await page.locator('#sidebar').count(),0,'金鑰錯誤時不應載入功能選單');
+  await accessKey.fill('9');
+  await page.getByRole('button',{name:'確認',exact:true}).click();
   await page.waitForSelector('#npDomainSelect',{timeout:75000});
   await page.waitForFunction(()=>document.querySelector('#npSections tbody tr td') && !document.getElementById('npNotice')?.textContent?.includes('失敗'),{timeout:75000});
   await check('年度切換',async()=>{
